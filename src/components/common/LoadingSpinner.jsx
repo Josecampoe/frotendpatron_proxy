@@ -1,11 +1,22 @@
 const LoadingSpinner = () => (
-  <div style={{ display: 'flex', justifyContent: 'center', padding: '8px' }}>
-    <div style={{
-      width: 20, height: 20, border: '3px solid #e5e7eb',
-      borderTop: '3px solid #7c3aed', borderRadius: '50%',
-      animation: 'spin 0.8s linear infinite'
-    }} />
-    <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', alignSelf: 'flex-start' }}>
+    <div style={{ display: 'flex', gap: 4 }}>
+      {[0, 1, 2].map((i) => (
+        <div key={i} style={{
+          width: 7, height: 7,
+          borderRadius: '50%',
+          background: 'var(--primary-light)',
+          animation: `bounce 1.2s ease-in-out ${i * 0.2}s infinite`,
+          opacity: 0.7,
+        }} />
+      ))}
+    </div>
+    <style>{`
+      @keyframes bounce {
+        0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+        40% { transform: scale(1); opacity: 1; }
+      }
+    `}</style>
   </div>
 );
 
