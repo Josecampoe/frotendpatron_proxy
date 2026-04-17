@@ -1,5 +1,7 @@
+import { UNLIMITED_SENTINEL } from '../../constants/planConfig';
+
 const RateLimitCounter = ({ requestsThisMinute, requestsLimit }) => {
-  const isUnlimited = requestsLimit === 2147483647;
+  const isUnlimited = requestsLimit >= UNLIMITED_SENTINEL;
   const pct = isUnlimited ? 0 : (requestsThisMinute / requestsLimit) * 100;
   const color = pct > 80 ? '#ef4444' : '#7c3aed';
 
@@ -8,7 +10,7 @@ const RateLimitCounter = ({ requestsThisMinute, requestsLimit }) => {
       <span style={{ color, fontWeight: 600 }}>{requestsThisMinute}</span>
       {' / '}
       <span>{isUnlimited ? '∞' : requestsLimit}</span>
-      <span style={{ marginLeft: 4 }}>req/min</span>
+      <span style={{ marginLeft: 4 }}>solicitudes/min</span>
     </div>
   );
 };

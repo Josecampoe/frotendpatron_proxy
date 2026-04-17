@@ -13,7 +13,7 @@ const ChatWindow = ({ messages, loading }) => {
     <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column' }}>
       {messages.length === 0 && (
         <div style={{ textAlign: 'center', color: '#9ca3af', marginTop: 60, fontSize: 14 }}>
-          Send a message to start chatting with the AI proxy.
+          Envía un mensaje para comenzar a chatear con el proxy de IA.
         </div>
       )}
       {messages.map((msg, i) => <MessageBubble key={i} message={msg} />)}

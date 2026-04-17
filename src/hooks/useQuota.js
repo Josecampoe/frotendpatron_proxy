@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import ApiClient from '../api/ApiClient';
+import { QUOTA_POLL_INTERVAL_MS } from '../constants/planConfig';
 
 const useQuota = (userId) => {
   const [quota, setQuota] = useState(null);
@@ -20,10 +21,9 @@ const useQuota = (userId) => {
     }
   }, [userId]);
 
-  // Poll every 5 seconds
   useEffect(() => {
     fetchQuota();
-    const interval = setInterval(fetchQuota, 5000);
+    const interval = setInterval(fetchQuota, QUOTA_POLL_INTERVAL_MS);
     return () => clearInterval(interval);
   }, [fetchQuota]);
 

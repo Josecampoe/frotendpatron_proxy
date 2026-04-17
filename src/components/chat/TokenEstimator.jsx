@@ -5,7 +5,7 @@ const TokenEstimator = ({ prompt }) => {
   if (!prompt.trim()) return null;
   return (
     <span style={{ fontSize: 12, color: '#9ca3af' }}>
-      ~{tokens} tokens estimated
+      ~{tokens} tokens estimados
     </span>
   );
 };

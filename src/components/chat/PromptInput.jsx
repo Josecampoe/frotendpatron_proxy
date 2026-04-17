@@ -22,7 +22,7 @@ const PromptInput = ({ onSend, loading, isLimited, countdown }) => {
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Type your prompt..."
+          placeholder="Escribe tu mensaje..."
           rows={2}
           style={{ flex: 1, resize: 'none', border: '1px solid #e5e7eb', borderRadius: 8, padding: '8px 12px', fontSize: 14, outline: 'none', fontFamily: 'inherit' }}
         />
@@ -35,7 +35,7 @@ const PromptInput = ({ onSend, loading, isLimited, countdown }) => {
             border: 'none', borderRadius: 8, cursor: loading || isLimited ? 'not-allowed' : 'pointer',
             fontWeight: 700, fontSize: 14, whiteSpace: 'nowrap'
           }}>
-          {loading ? 'Sending...' : isLimited ? <CountdownTimer seconds={countdown} /> : 'Send'}
+          {loading ? 'Enviando...' : isLimited ? <CountdownTimer seconds={countdown} /> : 'Enviar'}
         </button>
       </div>
       <div style={{ marginTop: 4, minHeight: 16 }}>

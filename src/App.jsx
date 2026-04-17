@@ -28,54 +28,53 @@ function App() {
 
   const handleUpgraded = () => { refetch(); };
 
-  // Fetch history once on mount
   useState(() => {
     ApiClient.getQuotaHistory(userId).then(setHistory).catch(() => {});
   });
 
   return (
     <div style={{ display: 'flex', height: '100vh', fontFamily: 'system-ui, sans-serif', background: '#f9fafb' }}>
-      {/* Sidebar */}
+      {/* Panel lateral */}
       <div style={{ width: 280, background: '#fff', borderRight: '1px solid #e5e7eb', display: 'flex', flexDirection: 'column', padding: 20, gap: 20 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-            <span style={{ fontWeight: 700, fontSize: 16 }}>AI Proxy</span>
+            <span style={{ fontWeight: 700, fontSize: 16 }}>Proxy IA</span>
             {quota && <PlanBadge plan={quota.plan} />}
           </div>
-          <div style={{ fontSize: 12, color: '#9ca3af' }}>userId: {userId}</div>
+          <div style={{ fontSize: 12, color: '#9ca3af' }}>Usuario: {userId}</div>
         </div>
 
         {quota && (
           <>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 8 }}>Monthly Quota</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 8 }}>Cuota Mensual</div>
               <QuotaBar tokensUsed={quota.tokensUsed} tokensRemaining={quota.tokensRemaining} />
               <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 4 }}>
-                Resets {new Date(quota.resetDate).toLocaleDateString()}
+                Reinicia el {new Date(quota.resetDate).toLocaleDateString('es')}
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 4 }}>Rate Limit</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 4 }}>Límite de Solicitudes</div>
               <RateLimitCounter requestsThisMinute={quota.requestsThisMinute} requestsLimit={quota.requestsLimit} />
             </div>
           </>
         )}
 
         <div>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 8 }}>Last 7 Days</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 8 }}>Últimos 7 Días</div>
           <UsageChart history={history} />
         </div>
 
         {quota?.plan === 'FREE' && (
           <button onClick={() => setShowUpgrade(true)}
             style={{ marginTop: 'auto', padding: '10px', background: '#7c3aed', color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 700 }}>
-            Upgrade Plan
+            Mejorar Plan
           </button>
         )}
       </div>
 
-      {/* Chat area */}
+      {/* Área de chat */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ padding: '16px 20px', borderBottom: '1px solid #e5e7eb', background: '#fff', fontWeight: 600 }}>
           Chat

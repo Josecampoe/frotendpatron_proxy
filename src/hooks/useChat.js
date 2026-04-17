@@ -30,20 +30,20 @@ const useChat = (userId, onQuotaExceeded, onRateLimited) => {
         onRateLimited(errorData?.retryAfterSeconds || 60);
         setMessages((prev) => [...prev, {
           role: 'error',
-          text: `Rate limit reached. Retry in ${errorData?.retryAfterSeconds || 60}s.`,
+          text: `Límite de solicitudes alcanzado. Reintenta en ${errorData?.retryAfterSeconds || 60}s.`,
           timestamp: new Date(),
         }]);
       } else if (status === 402) {
         onQuotaExceeded();
         setMessages((prev) => [...prev, {
           role: 'error',
-          text: 'Monthly quota exhausted. Please upgrade your plan.',
+          text: 'Cuota mensual agotada. Por favor mejora tu plan.',
           timestamp: new Date(),
         }]);
       } else {
         setMessages((prev) => [...prev, {
           role: 'error',
-          text: 'Something went wrong. Please try again.',
+          text: 'Ocurrió un error. Por favor intenta de nuevo.',
           timestamp: new Date(),
         }]);
       }
