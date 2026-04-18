@@ -1,20 +1,16 @@
 import { PLAN_CONFIG } from '../../constants/planConfig';
 
 const PlanBadge = ({ plan }) => {
-  const config = PLAN_CONFIG[plan] || PLAN_CONFIG.FREE;
+  const cfg = PLAN_CONFIG[plan] || PLAN_CONFIG.FREE;
   return (
     <span style={{
-      background: config.color + '18',
-      color: config.color,
-      border: `1px solid ${config.color}40`,
-      padding: '3px 10px',
-      borderRadius: 99,
-      fontSize: 11,
-      fontWeight: 700,
-      letterSpacing: 0.5,
-      textTransform: 'uppercase',
+      background: cfg.color + '22',
+      color: cfg.color,
+      border:`1px solid ${cfg.color}55`,
+      padding:'3px 10px', borderRadius:99,
+      fontSize:10, fontWeight:700, letterSpacing:0.8, textTransform:'uppercase',
     }}>
-      {config.label}
+      {cfg.label}
     </span>
   );
 };

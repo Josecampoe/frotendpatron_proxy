@@ -2,17 +2,23 @@ import { UNLIMITED_SENTINEL } from '../../constants/planConfig';
 
 const RateLimitCounter = ({ requestsThisMinute, requestsLimit }) => {
   const isUnlimited = requestsLimit >= UNLIMITED_SENTINEL;
-  const pct = isUnlimited ? 0 : (requestsThisMinute / requestsLimit) * 100;
-  const color = pct > 80 ? 'var(--error)' : pct > 50 ? 'var(--warning)' : 'var(--primary-light)';
+  const pct   = isUnlimited ? 0 : (requestsThisMinute / requestsLimit) * 100;
+  const color = pct>80 ? '#f87171' : pct>50 ? '#fbbf24' : 'var(--accent)';
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <div style={{ flex: 1, background: '#ede9fe', borderRadius: 99, height: 5, overflow: 'hidden' }}>
-        <div style={{ width: `${pct}%`, background: color, height: '100%', borderRadius: 99, transition: 'width 0.4s' }} />
+    <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
+      <div style={{ display:'flex', justifyContent:'space-between', fontSize:12 }}>
+        <span style={{ color:'var(--text-sidebar-muted)' }}>Solicitudes este minuto</span>
+        <span style={{ fontWeight:700, color }}>{requestsThisMinute} / {isUnlimited ? '∞' : requestsLimit}</span>
       </div>
-      <span style={{ fontSize: 12, fontWeight: 600, color, whiteSpace: 'nowrap' }}>
-        {requestsThisMinute} / {isUnlimited ? '∞' : requestsLimit}
-      </span>
+      <div style={{ background:'rgba(255,255,255,0.08)', borderRadius:99, height:5, overflow:'hidden' }}>
+        <div style={{
+          width:`${pct}%`, height:'100%', borderRadius:99,
+          background:`linear-gradient(90deg,${color}99,${color})`,
+          transition:'width 0.4s ease',
+          boxShadow: pct>0 ? `0 0 6px ${color}88` : 'none',
+        }}/>
+      </div>
     </div>
   );
 };
