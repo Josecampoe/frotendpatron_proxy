@@ -25,7 +25,7 @@ const PromptInput = ({ onSend, loading, isLimited, countdown }) => {
         display:'flex', gap:10, alignItems:'flex-end',
         background: focused ? '#fff' : 'var(--surface-2)',
         border:`1.5px solid ${focused ? 'var(--primary)' : 'var(--border)'}`,
-        borderRadius:var_radius,
+        borderRadius:'var(--radius)',
         padding:'10px 10px 10px 16px',
         transition:'all 0.2s',
         boxShadow: focused ? '0 0 0 3px rgba(124,58,237,0.1)' : 'none',
@@ -63,8 +63,5 @@ const PromptInput = ({ onSend, loading, isLimited, countdown }) => {
     </div>
   );
 };
-
-// workaround for CSS var in JS
-const var_radius = 'var(--radius)';
 
 export default PromptInput;
